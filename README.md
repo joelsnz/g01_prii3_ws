@@ -46,11 +46,11 @@ source install local_setup.bash
 - En el caso de la simulación:
     1. Ejecutar uno de los dos nodos:
 ```bash
-ros2 launch src/g01_prii3_move_turtlebot/launch/turtlebot_draw_number.py
+ros2 launch g01_prii3_move_turtlebot turtlebot_draw_number.py
 ```
 o
 ```bash
-ros2 launch src/g01_prii3_move_turtlebot/launch/turtlebot_collision_avoidance.py
+ros2 launch g01_prii3_move_turtlebot turtlebot_collision_avoidance.py
 ```
 
 - En el caso del robot real:
