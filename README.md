@@ -77,3 +77,26 @@ ros2 run g01_prii3_move_turtlebot collision_avoidance
 ros2 service call /drawing_control g01_prii3_interfaces/srv/DrawingControl "{command: <command>}"
 ```
 Los comandos disponibles son `resume`, `restart` y `stop`.
+
+# Sprint 3 
+Se han creado dos paquetes, `g01_prii3_nav_jetbot` y `g01_prii3_nav_turtlebot`. El primer paquete contiene programas relacionados con el robot real, el segundo con la simulación Gazebo.
+
+Ambos paquetes contienen exactamente los mismos nodos, (`predefined_navigation` para el movimiento predefinido del robot y `autonomous_navigation` para el movimiento por códigos ArUco), pues los programas son directamente trasladables del robot a la simulación.
+
+En el caso de la simulación, ambos nodos abren RViz y Gazebo. En el caso de `predefined_navigation`, el robot simplemente se desplaza desde su posición inicial a una posición destino. En el caso de `autonomous_navigation`, el robot se mueve a una pose intermedia y lee el código ArUco en esta pose. Según el código, se moverá a una de tres posibles poses.
+
+Para lanzarlos:
+1. Como en anteriores sprints, clonar el repositorio.
+2. También como anteriores sprints, compilar.
+3. Desde la raíz del proyecto, obtener overlay y ejecutar:
+```bash
+source install local_setup.bash
+```
+4. Ejecutar uno de los dos nodos:
+```bash
+ros2 launch g01_prii3_nav_turtlebot predefined_navigation.launch.py
+```
+o
+```bash
+ros2 launch g01_prii3_nav_turtlebot autonomous_navigation.launch.py
+```
