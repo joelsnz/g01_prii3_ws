@@ -30,5 +30,11 @@ setup(
     install_requires=['setuptools'],
     zip_safe=True,
     description='Custom Eurobot world for Gazebo simulation with TurtleBot3',
-    license='Apache License 2.0',    
+    license='Apache License 2.0',
+    entry_points={
+        'console_scripts': [
+            'aruco = eurobot_gazebo.aruco:main',
+            'odom = eurobot_gazebo.odom:main'
+        ],
+    },
 )
