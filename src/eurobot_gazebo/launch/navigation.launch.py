@@ -41,6 +41,12 @@ def generate_launch_description():
         DeclareLaunchArgument('localization', default_value='true',
                               description='Publicar map->odom fija. Ponlo a false si otro '
                                           'nodo publica map->odom'),
+        DeclareLaunchArgument('initial_x', default_value='0.0',
+                              description='Traslación x de map a odom (m)'),
+        DeclareLaunchArgument('initial_y', default_value='0.0',
+                              description='Traslación y de map a odom (m)'),
+        DeclareLaunchArgument('initial_yaw', default_value='0.0',
+                              description='Rotación yaw de map a odom (rad)'),
         DeclareLaunchArgument('rviz', default_value='true'),
 
         # Mapa del tablero (/map)
@@ -61,7 +67,12 @@ def generate_launch_description():
         Node(
             package='tf2_ros', executable='static_transform_publisher',
             name='map_to_odom', output='screen',
-            arguments=['--frame-id', 'map', '--child-frame-id', 'odom'],
+            arguments=[
+                '--x', LaunchConfiguration('initial_x'),
+                '--y', LaunchConfiguration('initial_y'),
+                '--yaw', LaunchConfiguration('initial_yaw'),
+                '--frame-id', 'map', '--child-frame-id', 'odom',
+            ],
             parameters=[{'use_sim_time': use_sim_time}],
             condition=IfCondition(LaunchConfiguration('localization')),
         ),
