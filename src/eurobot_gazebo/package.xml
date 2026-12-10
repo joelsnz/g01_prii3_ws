@@ -8,6 +8,7 @@
   <maintainer email="pamuobe@upv.es">pamuobe</maintainer>
 
   <exec_depend>gazebo_ros</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
   <exec_depend>turtlebot3_gazebo</exec_depend>
   <!-- launch/navigation.launch.py -->
   <exec_depend>nav2_bringup</exec_depend>

@@ -34,7 +34,8 @@ setup(
     entry_points={
         'console_scripts': [
             'aruco = eurobot_gazebo.aruco:main',
-            'odom = eurobot_gazebo.odom:main'
+            'odom = eurobot_gazebo.odom:main',
+            'vision = eurobot_gazebo.vision:main',
         ],
     },
 )
