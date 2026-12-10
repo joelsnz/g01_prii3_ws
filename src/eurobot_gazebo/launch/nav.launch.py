@@ -22,6 +22,7 @@ def generate_launch_description():
     param_file = LaunchConfiguration('params_file')
     map_file = LaunchConfiguration('map')
     run_odom = LaunchConfiguration('run_odom')
+    rviz = LaunchConfiguration('rviz')
     initial_x = LaunchConfiguration('initial_x')
     initial_y = LaunchConfiguration('initial_y')
     initial_yaw = LaunchConfiguration('initial_yaw')
@@ -38,6 +39,9 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'run_odom', default_value='false',
             description='Lanzar el nodo que envía la secuencia de objetivos'),
+        DeclareLaunchArgument(
+            'rviz', default_value='false',
+            description='Abrir RViz en el Jetson; desactivado para usar RViz remoto'),
         DeclareLaunchArgument(
             'initial_x', default_value='1.5',
             description='Coordenada x inicial del robot en map (m)'),
@@ -59,7 +63,7 @@ def generate_launch_description():
                 'initial_x': initial_x,
                 'initial_y': initial_y,
                 'initial_yaw': initial_yaw,
-                'rviz': 'true',
+                'rviz': rviz,
             }.items()),
         Node(
             package='eurobot_gazebo', executable='odom', name='autonomous_navigation',
