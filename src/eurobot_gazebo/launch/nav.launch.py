@@ -22,9 +22,9 @@ def generate_launch_description():
     param_file = LaunchConfiguration('params_file')
     map_file = LaunchConfiguration('map')
     run_odom = LaunchConfiguration('run_odom')
-    initial_x = 1.5
-    initial_y = 1.0
-    initial_yaw = 3.14159
+    initial_x = LaunchConfiguration('initial_x')
+    initial_y = LaunchConfiguration('initial_y')
+    initial_yaw = LaunchConfiguration('initial_yaw')
 
     return LaunchDescription([
         DeclareLaunchArgument(
