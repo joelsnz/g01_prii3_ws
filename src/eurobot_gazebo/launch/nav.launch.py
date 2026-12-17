@@ -4,7 +4,9 @@ from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import (
     DeclareLaunchArgument,
+    GroupAction,
     IncludeLaunchDescription,
+    SetRemap,
     SetEnvironmentVariable,
 )
 from launch.launch_description_sources import PythonLaunchDescriptionSource
@@ -28,9 +30,13 @@ def generate_launch_description():
     initial_y = LaunchConfiguration('initial_y')
     initial_yaw = LaunchConfiguration('initial_yaw')
     domain_id = LaunchConfiguration('domain_id')
+    cmd_vel_topic = LaunchConfiguration('cmd_vel_topic')
 
     return LaunchDescription([
         DeclareLaunchArgument('domain_id', default_value='228'),
+        DeclareLaunchArgument(
+            'cmd_vel_topic', default_value='/cmd_vel',
+            description='Tópico de velocidad que consume el driver del JetBot'),
         SetEnvironmentVariable('ROS_DOMAIN_ID', domain_id),
         DeclareLaunchArgument('map', default_value=default_map),
         DeclareLaunchArgument('params_file', default_value=default_params),
@@ -45,7 +51,11 @@ def generate_launch_description():
             description='Orientación inicial del robot en map, en radianes'),
 
         # Driver JetBot: publica odometría y recibe los comandos de velocidad.
-        IncludeLaunchDescription(PythonLaunchDescriptionSource(jetbot_launch)),
+        GroupAction([
+            SetRemap(src='/cmd_vel', dst=cmd_vel_topic),
+            SetRemap(src='cmd_vel', dst=cmd_vel_topic),
+            IncludeLaunchDescription(PythonLaunchDescriptionSource(jetbot_launch)),
+        ]),
 
         # Mapa estático del tablero.
         Node(
