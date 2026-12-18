@@ -100,3 +100,39 @@ o
 ```bash
 ros2 launch g01_prii3_nav_turtlebot autonomous_navigation.launch.py
 ```
+
+# Sprint 4
+Se ha creado el paquete `eurobot_gazebo`. Este paquete contiene los nodos (compatibles tanto con el robot simulado como con el robot real) y el mundo con el tablero sobre el que estará el robot.
+
+Hay 3 nodos en este paquete:
+
+- **odom.py**: Nodo de control por odometría. El robot inicia en el centro del tablero, recorre los 4 códigos ArUco en el tablero mediante posiciones prefijadas y vuelve al centro.
+- **aruco.py**: Nodo de lectura de códigos ArUco. Solo usado en simulación, lee el topic de la cámara cenital, obtiene los códigos ArUco detectados y los publica cada uno en su propio topic.
+- **vision.py**: Nodo de control por visión. Se realiza la misma secuencia que en `odom.py`, pero esta vez mediante visión, corrigiendo el error entre el ArUco del robot y el objetivo en el tablero.
+
+El nodo `vision.py` solo se usa en simulación porque para el robot real hay una máquina publicando los códigos ArUco en el ROS_DOMAIN_NAMESPACE 28.
+
+Para lanzarlos:
+1. Como en anteriores sprints, clonar el repositorio.
+2. También como anteriores sprints, compilar.
+3. Desde la raíz del proyecto, obtener overlay y ejecutar:
+```bash
+source install/setup.bash
+```
+4. En el caso del robot simulado, lanzar el mundo en gazebo y el Nav2 con RViz:
+```bash
+ros2 launch eurobot_gazebo gazebo_world.launch.py
+ros2 launch eurobot_gazebo navigation.launch.py
+```
+5. En el caso del robot real, lanzar el Nav2:
+```bash
+ros2 launch eurobot_gazebo nav.launch.py initial_x:=1.5 initial_y:=1.0 initial_yaw:=0.0
+``` 
+4. Ejecutar uno de los dos nodos en otra terminal:
+```bash
+ros2 launch eurobot_gazebo odom_robot.launch.py
+```
+o
+```bash
+ros2 launch eurobot_gazebo vision_robot.launch.py namespace:=robot1
+```
